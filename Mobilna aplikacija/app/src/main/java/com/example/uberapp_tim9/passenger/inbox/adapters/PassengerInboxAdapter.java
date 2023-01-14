@@ -97,7 +97,7 @@ public class PassengerInboxAdapter extends RecyclerView.Adapter<PassengerInboxAd
 
     @Override
     public int getItemCount() {
-        return DriverRideHistoryMockupData.getRides().size();
+        return InboxMessagesMockupData.getMessages().size();
     }
 
 
