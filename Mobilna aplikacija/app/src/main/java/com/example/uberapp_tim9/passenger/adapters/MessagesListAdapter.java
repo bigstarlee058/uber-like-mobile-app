@@ -10,8 +10,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.uberapp_tim9.R;
 import com.example.uberapp_tim9.model.Message;
+import com.example.uberapp_tim9.model.dtos.MessageSimpleDTO;
 
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MessagesListAdapter extends RecyclerView.Adapter<MessagesListAdapter.ViewHolder> {
@@ -54,17 +56,17 @@ public class MessagesListAdapter extends RecyclerView.Adapter<MessagesListAdapte
     private static final int VIEW_TYPE_MESSAGE_SENT = 1;
     private static final int VIEW_TYPE_MESSAGE_RECEIVED = 2;
 
-    public List<Message> getmMessageList() {
+    public List<MessageSimpleDTO> getmMessageList() {
         return mMessageList;
     }
 
-    private List<Message> mMessageList = MessagesMockupData.messages;
+    private List<MessageSimpleDTO> mMessageList = new ArrayList<>();
 
     @Override
     public int getItemViewType(int position) {
-        Message message = mMessageList.get(position);
+        MessageSimpleDTO message = mMessageList.get(position);
 
-        if (message.getSender().getId() == currentUser) {
+        if (message.getSender() == currentUser) {
             return VIEW_TYPE_MESSAGE_SENT;
         } else {
             return VIEW_TYPE_MESSAGE_RECEIVED;
@@ -88,14 +90,13 @@ public class MessagesListAdapter extends RecyclerView.Adapter<MessagesListAdapte
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        List<Message> messages = MessagesMockupData.messages;
-        holder.getMessage().setText(messages.get(position).getMessage());
-        holder.getTimeSent().setText(messages.get(position).getSentDateTime().format(DateTimeFormatter.ofPattern("HH:mm")));
+        holder.getMessage().setText(mMessageList.get(position).getMessage());
+        holder.getTimeSent().setText(mMessageList.get(position).getSentDateTime().format(DateTimeFormatter.ofPattern("HH:mm")));
     }
 
     @Override
     public int getItemCount() {
-        return MessagesMockupData.messages.size();
+        return mMessageList.size();
     }
 
 }
